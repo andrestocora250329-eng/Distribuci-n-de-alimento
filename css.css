@@ -1,0 +1,297 @@
+/* Configuración general */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    background: #f4f7f5;
+    color: #1f2937;
+}
+
+/* Encabezado */
+.encabezado {
+    background: #143d24;
+    padding: 18px 16px;
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.55rem;
+    letter-spacing: 0.5px;
+}
+
+h2 {
+    max-width: 1100px;
+    margin: 24px auto 12px;
+    padding: 0 16px;
+    color: #143d24;
+    font-size: 1.15rem;
+    text-align: left;
+}
+
+/* Menú y barra de herramientas */
+nav {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 10px 24px;
+    background: #1b4d2e;
+    color: #ffffff;
+}
+
+nav details {
+    position: relative;
+}
+
+nav summary {
+    cursor: pointer;
+    font-weight: 500;
+    list-style: none;
+    padding: 4px 8px;
+}
+
+nav details button {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    background: #ffffff;
+    color: #143d24;
+    border: 1px solid #cbd5e1;
+    text-align: left;
+}
+
+.herramientas {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px 24px;
+    background: #e9f2ec;
+    border-bottom: 1px solid #d1e0d6;
+}
+
+/* Formulario */
+#producto {
+    display: grid;
+    gap: 14px;
+    padding: 22px;
+    max-width: 1100px;
+    margin: 20px auto;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 5%);
+}
+
+.fila-campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label,
+legend,
+.etiqueta-falsa {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #1f2937;
+}
+
+fieldset {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin: 0;
+}
+
+.opciones-linea {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding-top: 4px;
+    font-weight: 400;
+}
+
+/* Campos y botones */
+input,
+select,
+textarea,
+button {
+    font: inherit;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #237a47;
+    outline: 2px solid #bbf7d0;
+}
+
+button {
+    cursor: pointer;
+    background: #ffffff;
+    color: #1f2937;
+    font-weight: 500;
+    transition: background 0.15s ease;
+}
+
+button:hover {
+    background: #f1f5f9;
+}
+
+.btn-primario {
+    background: #237a47;
+    color: #ffffff;
+    border-color: #1b6138;
+}
+
+.btn-primario:hover {
+    background: #1b6138;
+}
+
+.btn-secundario {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.acciones-formulario {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Mensajes de estado */
+#estado {
+    max-width: 1100px;
+    margin: 0 auto 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    display: none;
+}
+
+#estado.exito {
+    display: block;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #14532d;
+}
+
+#estado.info {
+    display: block;
+    background: #dbeafe;
+    border: 1px solid #93c5fd;
+    color: #1e3a8a;
+}
+
+#estado.error {
+    display: block;
+    background: #ffedd5;
+    border: 1px solid #fdba74;
+    color: #9a3412;
+}
+
+/* Tabla */
+.contenedor-tabla {
+    max-width: 1100px;
+    margin: 0 auto 32px;
+    padding: 0 16px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 5%);
+}
+
+th,
+td {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #143d24;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+td {
+    color: #1f2937;
+}
+
+tbody tr:hover {
+    background: #f0fdf4;
+}
+
+tbody tr.seleccionada {
+    background: #fef3c7;
+}
+
+.badge-activo {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: #237a47;
+    color: #ffffff;
+}
+
+.badge-inactivo {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: #9ca3af;
+    color: #ffffff;
+}
+
+.btn-tabla {
+    padding: 4px 8px;
+    font-size: 0.85rem;
+    margin-right: 4px;
+}
+
+/* Cuadro de diálogo */
+dialog {
+    border: 0;
+    border-radius: 10px;
+    padding: 24px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 25px rgb(0 0 0 / 25%);
+}
+
+dialog h3 {
+    margin-top: 0;
+    color: #143d24;
+}
+
+.acciones-dialogo {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+dialog::backdrop {
+    background: rgb(0 0 0 / 50%);
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distribuidora de Alimentos El Granero - Inventario</title>
+    <link rel="stylesheet" href="css.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="encabezado">
+        <h1>DISTRIBUIDORA DE ALIMENTOS EL GRANERO</h1>
+    </header>
+
+    <nav aria-label="Menú principal">
+        <details>
+            <summary>Archivo</summary>
+            <button type="button" data-accion="nuevo">Nuevo</button>
+            <button type="button" data-accion="guardar">Guardar</button>
+        </details>
+
+        <details>
+            <summary>Edición</summary>
+            <button type="button" data-accion="editar">Editar</button>
+            <button type="button" data-accion="eliminar">Eliminar</button>
+        </details>
+
+        <details>
+            <summary>Ayuda</summary>
+            <button type="button" data-accion="ayuda">Acerca de</button>
+        </details>
+    </nav>
+
+    <div class="herramientas" aria-label="Accesos rápidos">
+        <button type="button" data-accion="nuevo">+ Nuevo</button>
+        <button type="button" data-accion="guardar">Guardar</button>
+        <button type="button" data-accion="editar">Editar</button>
+        <button type="button" data-accion="eliminar">Eliminar</button>
+        <button type="button" data-accion="ayuda">Ayuda</button>
+        <button type="button" id="limpiar">Limpiar</button>
+    </div>
+
+    <main>
+        <form id="producto">
+            <div class="fila-campos">
+                <div class="campo">
+                    <label for="codigo">Código</label>
+                    <input id="codigo" name="codigo" placeholder="Ej. ALI-001" required>
+                </div>
+
+                <div class="campo campo-amplio">
+                    <label for="nombre">Nombre del producto</label>
+                    <input id="nombre" name="nombre" placeholder="Ej. Arroz Blanco Premium 500g" required>
+                </div>
+
+                <div class="campo">
+                    <label for="precio">Precio ($)</label>
+                    <input id="precio" name="precio" type="number" min="1" placeholder="2500" required>
+                </div>
+
+                <div class="campo">
+                    <label for="cantidad">Cantidad</label>
+                    <input id="cantidad" name="cantidad" type="number" min="0" placeholder="120" required>
+                </div>
+            </div>
+
+            <div class="fila-campos">
+                <div class="campo campo-amplio">
+                    <label for="categoria">Categoría</label>
+                    <select id="categoria" name="categoria" required>
+                        <option value="">Seleccione...</option>
+                        <option value="Granos y Cereales">Granos y Cereales (Arroz, Fríjol, Lenteja)</option>
+                        <option value="Pastas">Pastas y Fideos</option>
+                        <option value="Aceites y Grasas">Aceites y Grasas</option>
+                        <option value="Harinas y Azúcares">Harinas y Azúcares</option>
+                        <option value="Enlatados y Conservas">Enlatados y Conservas</option>
+                    </select>
+                </div>
+
+                <fieldset class="campo">
+                    <legend>Tipo</legend>
+                    <div class="opciones-linea">
+                        <label>
+                            <input type="radio" name="tipo" value="Empacado" required> Empacado
+                        </label>
+                        <label>
+                            <input type="radio" name="tipo" value="A granel"> A granel
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="campo">
+                    <span class="etiqueta-falsa">Estado</span>
+                    <label class="opciones-linea">
+                        <input type="checkbox" name="activo" checked> Activo
+                    </label>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="detalle">Descripción</label>
+                <textarea id="detalle" name="detalle" rows="2" placeholder="Detalles de presentación, lote o empaque..."></textarea>
+            </div>
+
+            <div class="acciones-formulario">
+                <button type="submit" class="btn-primario">Guardar Producto</button>
+            </div>
+        </form>
+
+        <p id="estado" role="status"></p>
+
+        <h2>INVENTARIO DE PRODUCTOS</h2>
+
+        <div class="contenedor-tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Tipo</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="registros"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <dialog id="confirmacion" aria-labelledby="titulo-dialogo">
+        <h3 id="titulo-dialogo">Confirmar acción</h3>
+        <p id="mensaje-dialogo">¿Desea confirmar la acción sobre el producto seleccionado?</p>
+        <form method="dialog" class="acciones-dialogo">
+            <button value="cancelar" class="btn-secundario">Cancelar</button>
+            <button value="confirmar" class="btn-primario">Confirmar</button>
+        </form>
+    </dialog>
+</body>
+</html>
